@@ -1,0 +1,13 @@
+services:
+  secretbox:
+    image: alpine:latest
+    command:  ash -c "/entrypoint.sh && sleep infinity"
+    volumes:
+      - ./docker-entrypoint.sh:/entrypoint.sh:ro
+      - ./show_message.sh:/show_message.sh:ro
+    secrets:
+      - message
+
+secrets:
+  message:
+    file: ./secrets/message.secret
